@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Task PAge4</title>
+<style>
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <u>41.Store a username in localStorage</u><br><br>
+    <script>
+        let username = "PavyaBabu";
+        localStorage.setItem("username", username);
+    </script><br><br><hr>
+
+    <u>42.Retrieve and display data from localStorage</u><br><br>
+    <h2 id="display"></h2>
+
+    <script>
+        // Retrieve data from localStorage
+        const user = localStorage.getItem("username");
+
+        // Check if data exists
+        if (username) {
+            document.getElementById("display").innerText = "Username: " + user;
+        } else {
+            document.getElementById("display").innerText = "No username found in localStorage.";
+        }
+    </script><br><br><hr>
+
+    <u>43.Remove a specific item from localStorage</u><br><br>
+    <h2>LocalStorage Example</h2>
+
+    <input type="text" id="usernameInput" placeholder="Enter username">
+    <button onclick="saveUsername()">Save Username</button>
+    <button onclick="removeUsername()">Remove Username</button>
+    <button onclick="showUsername()">Show Username</button>
+
+    <p id="displayArea1"></p>
+
+    <script>
+        // Save username to localStorage
+        function saveUsername() {
+            const username = document.getElementById("usernameInput").value;
+            localStorage.setItem("username", username);
+            document.getElementById("displayArea1").innerText = `Saved: ${username}`;
+        }
+
+        // Remove username from localStorage
+        function removeUsername() {
+            localStorage.removeItem("username");
+            document.getElementById("displayArea1").innerText = "Username removed!";
+        }
+
+        // Display username from localStorage
+        function showUsername() {
+            const storedUsername = localStorage.getItem("username");
+            if(storedUsername) {
+                document.getElementById("displayArea1").innerText = `Stored Username: ${storedUsername}`;
+            } else {
+                document.getElementById("displayArea1").innerText = "No username found in localStorage.";
+            }
+        }
+
+        // Optional: show username automatically when page loads
+        window.onload = showUsername;
+    </script><br><br><hr>
+
+    <u>44.Clear all data from sessionStorage</u><br><br>
+    <h2>SessionStorage Example</h2>
+
+    <input type="text" id="dataInput" placeholder="Enter some data">
+    <button onclick="saveData()">Save Data</button>
+    <button onclick="clearAllData()">Clear All Data</button>
+    <button onclick="showData()">Show Data</button>
+
+    <p id="displayArea"></p>
+
+    <script>
+        // Save data to sessionStorage
+        function saveData() {
+            const data = document.getElementById("dataInput").value;
+            sessionStorage.setItem("myData", data);
+            document.getElementById("displayArea").innerText = `Saved: ${data}`;
+        }
+
+        // Clear all data from sessionStorage
+        function clearAllData() {
+            sessionStorage.clear();
+            document.getElementById("displayArea").innerText = "All sessionStorage data cleared!";
+        }
+
+        // Display data from sessionStorage
+        function showData() {
+            const storedData = sessionStorage.getItem("myData");
+            if(storedData) {
+                document.getElementById("displayArea").innerText = `Stored Data: ${storedData}`;
+            } else {
+                document.getElementById("displayArea").innerText = "No data found in sessionStorage.";
+            }
+        }
+    </script><br><br><hr>
+
+    <u>45.Store an array in localStorage using JSON</u><br><br>
+    <script>
+        // Example array
+        const fruits = ["Apple", "Banana", "Mango", "Orange"];
+
+        // Convert array to JSON string and store in localStorage
+        localStorage.setItem("myFruits", JSON.stringify(fruits));
+
+        // Retrieve and convert back to array
+        const storedFruits = JSON.parse(localStorage.getItem("myFruits"));
+
+        // Display in console or webpage
+        console.log(storedFruits);
+        document.write("Stored Fruits: " + storedFruits.join(", "));
+    </script><br><br><hr>
+
+    <u>46.Convert a JavaScript object into JSON string.</u><br><br>
+    <script>
+        const person = {
+            name: "Pavya",
+            age: 25,
+            city: "Chennai"
+        };
+
+        // Convert object to JSON string
+        const jsonString = JSON.stringify(person);
+
+        // Display in console and on webpage
+        console.log(jsonString);
+        document.write("JSON String: " + jsonString);
+    </script><br><br><hr>
+
+    <u>47.Convert a JSON string back to JavaScript object</u><br><br>
+    <script>
+        // Example JSON string
+        const jString = '{"name":"Pavya","age":25,"city":"Chennai"}';
+
+        // Convert JSON string back to JavaScript object
+        const p = JSON.parse(jString);
+
+        // Display in console and on webpage
+        console.log(p);
+        document.write("Name: " + p.name + "<br>");
+        document.write("Age: " + p.age + "<br>");
+        document.write("City: " + p.city);
+    </script><br><br><hr>
+
+    <u>48.Access a specific value from a JSON object</u><br><br>
+    <script>
+        // Example JSON string
+        const jsString = '{"name":"Pavya","age":25,"city":"Chennai"}';
+
+        // Convert JSON string to JavaScript object
+        const per = JSON.parse(jsString);
+
+        // Access specific values
+        const name = per.name;
+        const age = per.age;
+        const city = per.city;
+
+        // Display on webpage
+        document.write("Name: " + name + "<br>");
+        document.write("Age: " + age + "<br>");
+        document.write("City: " + city);
+    </script><br><br><hr>
+
+    <u>49.Handle a division by zero error using try-catch</u><br><br>
+    <script>
+        function divide(a, b) {
+            try {
+                if (b === 0) {
+                    // Manually throw an error if divisor is zero
+                    throw new Error("Cannot divide by zero!");
+                }
+                let result = a / b;
+                document.write("Result: " + result);
+            } catch (error) {
+                // Handle the error
+                document.write("Error: " + error.message);
+            }
+        }
+
+        divide(10, 2);  // Normal division
+        document.write("<br>");
+        divide(10, 0);  // Division by zero
+    </script><br><br><hr>
+
+    <u>50.Display a custom error message when input is empty</u><br><br>
+    <form id="myForm">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username">
+        <span id="errorMsg" class="error"></span>
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+    <script>
+        const form = document.getElementById("myForm");
+        const us = document.getElementById("username");
+        const errorMsg = document.getElementById("errorMsg");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault(); // prevent form from submitting
+            if (us.value.trim() === "") {
+                errorMsg.textContent = "Please enter your username!";
+            } else {
+                errorMsg.textContent = "";
+                alert("Form submitted successfully!");
+                // form.submit(); // Uncomment if you want to actually submit
+            }
+        });
+    </script>
+    
+
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Tasks-Page1</title>
+</head>
+<body>
+    <u>1.Check whether a number is positive, negative, or zero.</u><br><br>
+    <script>
+        let num = 10;  // change this value to test
+
+        if (num > 0) {
+            document.write("The number is Positive");
+        } else if (num < 0) {
+            document.write("The number is Negative");
+        } else {
+            document.write("The number is Zero");
+        }
+    </script><br><br><hr>
+
+    <u>2.Find if a given number is even or odd</u><br><br>
+    <script>
+        let num1 = 15;  // change this value to test
+
+        if (num1 % 2 === 0) {
+            document.write("The number is Even");
+        } else {
+            document.write("The number is Odd");
+        }
+    </script><br><br><hr>
+
+    <u>3.Check if a person is eligible to vote based on age</u><br><br>
+<script>
+        let age = 18;   // change this value to test
+
+        if (age >= 18) {
+            document.write("The person is eligible to vote");
+        } else {
+            document.write("The person is NOT eligible to vote");
+        }
+    </script><br><br><hr>
+
+    <u>4.Compare two numbers and print the greater one</u><br><br>
+    <script>
+        let a = 25;   // change values to test
+        let b = 40;
+
+        if (a > b) {
+            document.write("Greater number is: " + a);
+        } else if (b > a) {
+            document.write("Greater number is: " + b);
+        } else {
+            document.write("Both numbers are equal");
+        }
+    </script><br><br><hr>
+
+    <u>5.Check whether a year is a leap year</u><br><br>
+    <script>
+        let year = 2024;   // change this value to test
+
+        if ((year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0)) {
+            document.write(year + " is a Leap Year");
+        } else {
+            document.write(year + " is NOT a Leap Year");
+        }
+    </script><br><br><hr>
+
+    <u>6.Validate username length (minimum 5 characters)</u><br><br>
+    <script>
+        let username = "pavya";  // change this value to test
+
+        if (username.length >= 5) {
+            document.write("Valid username");
+        } else {
+            document.write("Invalid username — must be at least 5 characters");
+        }
+    </script><br><br><hr>
+
+    <u>7.Check if a given character is a vowel or consonant</u><br><br>
+    <script>
+    let ch = "e";   // change this value to test
+
+        ch = ch.toLowerCase();
+
+        if (ch === "a" || ch === "e" || ch === "i" || ch === "o" || ch === "u") {
+            document.write(ch + " is a Vowel");
+        } else {
+            document.write(ch + " is a Consonant");
+        }
+    </script><br><br><hr>
+
+    <u>8.Print grade based on marks using conditions</u><br><br>
+    <script>
+        let marks = 78;   // change this value to test
+
+        if (marks >= 90) {
+            document.write("Grade: A");
+        } 
+        else if (marks >= 75) {
+            document.write("Grade: B");
+        } 
+        else if (marks >= 60) {
+            document.write("Grade: C");
+        } 
+        else if (marks >= 50) {
+            document.write("Grade: D");
+        } 
+        else {
+            document.write("Grade: Fail");
+        }
+</script><br><br><hr>
+
+    <u>9.Check if a number is divisible by both 3 and 5</u><br><br>
+    <script>
+        let num2 = 30;   // change this value to test
+
+        if (num2 % 3 === 0 && num2 % 5 === 0) {
+            document.write(num2 + " is divisible by both 3 and 5");
+        } else {
+            document.write(num2 + " is NOT divisible by both 3 and 5");
+        }
+</script><br><br><hr>
+
+    <u>10.Display “AM” or “PM” based on hour value</u><br><br>
+    <script>
+        let hour = 10;   // change this value to test (0–23)
+
+        if (hour >= 0 && hour < 12) {
+            document.write("AM");
+        } else if (hour >= 12 && hour < 24) {
+            document.write("PM");
+        } else {
+            document.write("Invalid hour value");
+        }
+</script><br><br><hr>
+
+    <u>11.Print numbers from 1 to 10 using a loop</u><br><br>
+    <script>
+        for (let i = 1; i <= 10; i++) {
+        document.write(i + "<br>");
+  }
+    </script><br><br><hr>
+
+    <u>12.Print all even numbers between 1 and 50.</u><br><br>
+    <script>
+        for (let i = 1; i <= 50; i++) {
+        if (i % 2 === 0) {
+      document.write(i + "<br>");
+    }
+  }
+    </script><br><br><hr>
+
+    <u>13.Calculate the sum of numbers from 1 to n.</u><br><br>
+    <script>
+        let n = 10;   // change this value to test
+        let sum = 0;
+
+        for (let i = 1; i <= n; i++) {
+            sum = sum + i;
+        }
+
+        document.write("Sum of numbers from 1 to " + n + " is: " + sum);
+</script><br><br><hr>
+
+    <u>14.Print multiplication table of a given number</u><br><br>
+    <script>
+        let num4 = 5;   // change this value to test
+
+        for (let i = 1; i <= 10; i++) {
+            document.write(num4 + " × " + i + " = " + (num4 * i) + "<br>");
+        }
+</script><br><br><hr>
+
+    <u>15.Reverse a number using a loop</u><br><br>
+    <script>
+        let num5 = 12345;   // change this value to test
+        let originalNum = num5;
+        let reversed = 0;
+
+        while (num5 > 0) {
+            let digit = num5 % 10;
+            reversed = reversed * 10 + digit;
+            num5 = Math.floor(num5 / 10);
+        }
+
+        document.write("Original number: " + originalNum + "<br>");
+        document.write("Reversed number: " + reversed);
+</script>
+</body>
+</html>

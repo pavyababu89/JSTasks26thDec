@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Task page3</title>
+</head>
+<body>
+    <u>31.Add a new element to the end of an array.</u><br>,<br>
+    <script>
+        let fruits = ["Apple", "Banana", "Orange"];
+
+        // Add a new element to the end
+        fruits.push("Mango");
+
+        document.write(fruits);
+</script><br><br><hr>
+
+    <u>32.Remove the first element from an array</u><br><br>
+    <script>
+        let vegetables = ["Carrot", "Broccoli", "Spinach", "Tomato"];
+        vegetables.shift();
+
+        document.write(vegetables);
+    </script><br><br><hr>
+
+    <u>33.Find the length of an array</u><br><br>
+    <script>
+        let animals = ["Cat", "Dog", "Lion", "Tiger"];
+
+        // Find the length of the array
+        let lengthOfArray = animals.length;
+
+        document.write(lengthOfArray);
+    </script><br><br><hr>
+
+    <u>34.Check if an element exists in an array</u><br><br>
+    <script>
+        let veg = ["Carrot", "Broccoli", "Spinach", "Tomato"];
+
+        let hasSpinach = vegetables.includes("Spinach");
+        let hasPotato = vegetables.includes("Potato");
+
+        document.write(hasSpinach + "<br>"); 
+        document.write(hasPotato);
+    </script><br><br><hr>
+
+    <u>35.Sort an array of numbers in ascending order</u><br><br>
+    <script>
+        let prices = [50, 20, 70, 10, 40];
+
+        // Sort in ascending order
+        prices.sort(function(a, b) {
+            return a - b;
+        });
+
+        // Display the sorted array
+        document.write(prices); 
+    </script><br><br><hr>
+
+    <u>36.Reverse an array.</u><br><br>
+    <script>
+        let original = ["Tomato", "Carrot", "Potato", "Onion"];
+        let reversedArray = original.slice().reverse();
+
+        document.write(original + "<br>");       
+        document.write(reversedArray);
+    </script><br><br><hr>
+
+    <u>37.Find the sum of all elements in an array.</u><br><br>
+    <script>
+        let numbers = [10, 20, 30, 40, 50];
+        let sum = 0;
+
+        for (let num of numbers) {
+            sum += num;
+        }
+        document.write("Sum:", sum);
+</script><br><br><hr>
+
+    <u>38.Find the smallest number in an array</u><br><br>
+    <script>
+        let num = [45, 12, 78, 4, 23];
+        let min = Math.min(...num);
+
+        document.write("Smallest number:", min);
+    </script><br><br><hr>
+
+    <u>39.Merge two arrays into one.</u><br><br>
+    <script>
+        let array1 = [1, 2, 3];
+        let array2 = [4, 5, 6];
+
+        // Method 1: Using concat()
+        let mergedArray1 = array1.concat(array2);
+        document.write("Merged Array (concat):", mergedArray1);
+    </script><br><br><hr>
+
+    <u>40.Remove duplicate values from an array.</u><br><br>
+    <script>
+        let numb = [1, 2, 3, 2, 4, 3, 5];
+
+        // Method 1: Using Set
+        let uniqueNumbers = [...new Set(numb)];
+        document.write("Unique Array (Set):", uniqueNumbers);
+    </script><br><br><hr>
+</body>
+</html>

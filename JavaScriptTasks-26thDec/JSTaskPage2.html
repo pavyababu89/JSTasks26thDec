@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Tasks-Page2</title>
+</head>
+<body>
+    <u>16.Count digits in a given number.</u><br><br>
+    <h1>Count Digits in a number</h1>
+    <input type="number" id="numberInput" placeholder="Enter a number">
+    <button onclick="showDigitCount()">Count Digits</button>
+
+    <p id="result"></p>
+
+    <script>
+        function countDigits(number) {
+            return Math.abs(number).toString().length;
+        }
+
+        function showDigitCount() {
+            let num = document.getElementById("numberInput").value;
+            if (num === "") {
+                document.getElementById("result").innerText = "Please enter a number!";
+            } else {
+                let digitCount = countDigits(Number(num));
+                document.getElementById("result").innerText = 
+                    `Number of digits in ${num} is: ${digitCount}`;
+            }
+        }
+    </script><br><br><hr>
+
+    <u>17.Print all elements of an array using a loop</u><br><br>
+    <script>
+        let fruits = ["Apple", "Banana", "Orange", "Mango"];
+
+        for (let fruit of fruits) {
+        document.write(fruit+"<br>");
+}
+    </script><br><br><hr>
+
+    <u>18.Find factorial of a number using a loop</u><br><br>
+    <h2>Factorial of a Number</h2>
+
+    <input type="number" id="numInput" placeholder="Enter a number">
+    <button onclick="calculateFactorial()">Calculate Factorial</button>
+
+    <p id="res"></p>
+
+    <script>
+        function calculateFactorial() {
+            let num = Number(document.getElementById("numInput").value);
+            if (num < 0) {
+                document.getElementById("res").innerText = "Factorial is not defined for negative numbers.";
+                return;
+            }
+
+            let factorial = 1;
+            for (let i = 1; i <= num; i++) {
+                factorial *= i;
+            }
+
+            document.getElementById("res").innerText = `Factorial of ${num} is ${factorial}`;
+        }
+    </script><br><br><hr>
+
+    <u>19.Print Fibonacci series up to n terms</u><br><br>
+    <h2>Fibonacci Series</h2>
+
+    <input type="number" id="numInput1" placeholder="Enter number of terms">
+    <button onclick="printFibonacci()">Generate</button>
+
+    <p id="result1"></p>
+
+    <script>
+        function printFibonacci() {
+            let n = Number(document.getElementById("numInput1").value);
+            if (n <= 0) {
+                document.getElementById("result1").innerText = "Please enter a positive number.";
+                return;
+            }
+
+            let fibSeries = [];
+            let a = 0, b = 1;
+
+            for (let i = 1; i <= n; i++) {
+                fibSeries.push(a);
+                let next = a + b;
+                a = b;
+                b = next;
+            }
+
+            document.getElementById("result1").innerText = `Fibonacci series (${n} terms): ${fibSeries.join(', ')}`;
+        }
+    </script><br><br><hr>
+
+    <u>20.Find the largest number in an array using a loop</u><br><br>
+    <script>
+        let numbers = [12, 45, 7, 89, 34, 56];
+
+// Assume the first element is the largest initially
+        let largest = numbers[0];
+
+        // Loop through the array
+        for (let i = 1; i < numbers.length; i++) 
+            if (numbers[i] > largest) {
+                largest = numbers[i]; 
+        }
+
+        // Print the largest number
+        document.write(largest);
+    </script><br><br><hr>
+
+    <u>21.Find the length of a given string</u><br><br>
+    <script>
+        let str = "Hello, World!";
+
+        // Find the length
+        let lengthOfString = str.length;
+
+        // Print the length
+        document.write("The length of the string is:", lengthOfString);
+    </script><br><br><hr>
+
+    <u>22.Convert a string to uppercase</u><br><br>
+    <script>
+        let str1 = "hello, world!";
+
+        // Convert to uppercase
+        let upperStr = str1.toUpperCase();
+
+        // Print the result
+        document.write(upperStr);
+    </script><br><br><hr>
+
+    <u>23.Check whether a string contains the word “JavaScript”</u><br><br>
+    <script>
+        
+    // Example string
+    let str2 = "I am learning JavaScript today.";
+
+    if (str2.includes("JavaScript")) {
+        document.write("The string contains 'JavaScript'.");
+    } else {
+        document.write("The string does NOT contain 'JavaScript'.");
+    }
+</script><br><br><hr>
+
+    <u>24.Reverse a given string</u><br><br>
+    <script>
+    // Example string
+    let str3 = "Hello, World!";
+
+    // Reverse the string
+    let reversedStr = str3.split("").reverse().join("");
+
+    // Display the reversed string on the webpage
+    document.write("Original String: " + str3 + "<br>");
+    document.write("Reversed String: " + reversedStr);
+</script><br><br><hr>
+
+    <u>25.Count number of vowels in a string</u><br><br>
+    <script>
+    let str4 = "Hello, World!";
+    
+    let lowerStr = str4.toLowerCase();
+    
+    // Initialize vowel count
+    let vowelCount = 0;
+    
+    for (let i = 0; i < lowerStr.length; i++) {
+        if (lowerStr[i] === 'a' || lowerStr[i] === 'e' || lowerStr[i] === 'i' || lowerStr[i] === 'o' || lowerStr[i] === 'u') {
+            vowelCount++;
+        }
+    }
+    
+    document.write("The string is: " + str4 + "<br>");
+    document.write("Number of vowels in the string: " + vowelCount);
+</script><br><br><hr>
+
+    <u>26.Replace all spaces in a string with hyphens</u><br><br>
+    <script>
+        let str6 = "Hello world! How are you?";
+        let newStr = str6.split(" ").join("-");
+        document.write(newStr);
+    </script><br><br><hr>
+
+    <u>27.Check if a string is a palindrome</u><br><br>
+    <script>
+        let str7 = "madam";
+        let revStr = str7.split("").reverse().join("");
+
+        if (str7 === revStr) {
+            document.write(str7 + " is a palindrome");
+        } else {
+            document.write(str7 + " is not a palindrome");
+        }
+    </script><br><br><hr>
+
+    <u>28.Extract first 5 characters from a string</u><br><br>
+    <script>
+        let str8 = "JavaScript";
+        let firstFive = str8.substring(0, 5);
+        document.write(firstFive);
+    </script><br><br><hr>
+
+    <u>29.Remove extra spaces from a string</u><br><br>
+    <script>
+        let str9 = "   Hello world!   ";
+        let trimmedStr = str9.trim();
+        document.write(trimmedStr);
+    </script><br><br><hr>
+
+    <u>30.Find the index of a specific character in a string</u><br><br>
+    <script>
+        let s= "JavaScript";
+        let charToFind = "S";
+        let index = s.indexOf(charToFind);
+
+        document.write(index);
+    </script>
+</body>
+</html>
